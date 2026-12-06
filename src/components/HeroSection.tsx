@@ -1,4 +1,5 @@
 import {
+  ArrowSquareOut,
   Bed,
   Car,
   Compass,
@@ -11,10 +12,31 @@ import {
 import { CONTACTS, HOMESTAY_INFO } from '../data/homestayData';
 
 const QUICK_HIGHLIGHTS = [
-  { icon: MapPin, label: 'Direct NH 627 Access', detail: 'Dimahading, Umrangso' },
-  { icon: Bed, label: 'Sunlit Private Rooms', detail: 'Double beds & timber seating' },
-  { icon: Shower, label: 'Attached Western Baths', detail: 'Clean tiled showers & basins' },
-  { icon: Car, label: 'Easy Stopover & Base', detail: 'Lakes, falls & hot springs nearby' },
+  {
+    id: 'nh627',
+    icon: MapPin,
+    label: 'Direct NH 627 Access',
+    detail: 'Dimahading, Umrangso · Open Map',
+    href: HOMESTAY_INFO.mapsSearchUrl,
+  },
+  {
+    id: 'rooms',
+    icon: Bed,
+    label: 'Sunlit Private Rooms',
+    detail: 'Double beds & timber seating',
+  },
+  {
+    id: 'baths',
+    icon: Shower,
+    label: 'Attached Western Baths',
+    detail: 'Clean tiled showers & basins',
+  },
+  {
+    id: 'base',
+    icon: Car,
+    label: 'Easy Stopover & Base',
+    detail: 'Lakes, waterfalls & falcon grounds',
+  },
 ];
 
 export function HeroSection() {
@@ -27,12 +49,21 @@ export function HeroSection() {
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Copy Column */}
           <div className="lg:col-span-7">
-            <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 shadow-2xs sm:px-3.5">
+            <a
+              href={HOMESTAY_INFO.mapsSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 shadow-2xs transition-colors hover:border-kopili sm:px-3.5"
+            >
               <Compass size={15} weight="duotone" className="shrink-0 text-kopili" aria-hidden="true" />
               <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-pine sm:text-xs">
                 NH 627 · Dimahading, Umrangso · 788931
               </span>
-            </div>
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-kopili group-hover:underline sm:text-[11px]">
+                <span>Map</span>
+                <ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
+              </span>
+            </a>
 
             <h1
               id="main-content"
@@ -81,18 +112,55 @@ export function HeroSection() {
 
             {/* Key Facts Grid */}
             <dl className="mt-7 grid grid-cols-2 gap-2.5 border-t border-rule pt-6 sm:mt-10 sm:gap-3.5 sm:pt-7">
-              {QUICK_HIGHLIGHTS.map(({ icon: Icon, label, detail }) => (
+              {QUICK_HIGHLIGHTS.map(({ id, icon: Icon, label, detail, href }) => (
                 <div
-                  key={label}
-                  className="flex flex-col gap-2 rounded-xl border border-rule/80 bg-surface/85 p-3 sm:flex-row sm:items-start sm:gap-3 sm:p-3.5"
+                  key={id}
+                  className={`rounded-xl border bg-surface/85 transition-colors ${
+                    href
+                      ? 'border-kopili/35 hover:border-kopili hover:bg-surface'
+                      : 'border-rule/80'
+                  }`}
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pine/10 text-pine sm:h-10 sm:w-10">
-                    <Icon size={19} weight="duotone" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold leading-snug text-ink sm:text-sm">{label}</dt>
-                    <dd className="mt-0.5 text-[11px] leading-snug text-muted sm:text-xs">{detail}</dd>
-                  </div>
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex h-full flex-col gap-2 p-3 sm:flex-row sm:items-start sm:gap-3 sm:p-3.5"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-kopili/15 text-kopili transition-colors group-hover:bg-kopili group-hover:text-white sm:h-10 sm:w-10">
+                        <Icon size={19} weight="duotone" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <dt className="flex items-center justify-between gap-1.5 text-xs font-semibold leading-snug text-pine sm:text-sm">
+                          <span>{label}</span>
+                          <ArrowSquareOut
+                            size={14}
+                            weight="bold"
+                            className="shrink-0 text-kopili"
+                            aria-hidden="true"
+                          />
+                        </dt>
+                        <dd className="mt-0.5 text-[11px] font-medium leading-snug text-kopili group-hover:underline sm:text-xs">
+                          {detail}
+                        </dd>
+                      </div>
+                    </a>
+                  ) : (
+                    <div className="flex flex-col gap-2 p-3 sm:flex-row sm:items-start sm:gap-3 sm:p-3.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pine/10 text-pine sm:h-10 sm:w-10">
+                        <Icon size={19} weight="duotone" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <dt className="text-xs font-semibold leading-snug text-ink sm:text-sm">
+                          {label}
+                        </dt>
+                        <dd className="mt-0.5 text-[11px] leading-snug text-muted sm:text-xs">
+                          {detail}
+                        </dd>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </dl>
