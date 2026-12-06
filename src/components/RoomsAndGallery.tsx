@@ -3,7 +3,7 @@ import {
   ArrowsOutSimple,
   CaretLeft,
   CaretRight,
-  CheckCircle,
+  Check,
   Images,
   X,
 } from '@phosphor-icons/react';
@@ -12,7 +12,7 @@ import { GALLERY_ITEMS, ROOMS, type GalleryItem } from '../data/homestayData';
 type CategoryFilter = 'all' | GalleryItem['category'];
 
 const FILTER_OPTIONS: { id: CategoryFilter; label: string }[] = [
-  { id: 'all', label: 'All Photos' },
+  { id: 'all', label: 'All [08]' },
   { id: 'bedrooms', label: 'Bedrooms' },
   { id: 'bathrooms', label: 'Bathrooms' },
   { id: 'exterior', label: 'Exterior' },
@@ -59,7 +59,6 @@ export function RoomsAndGallery() {
     });
   };
 
-  // Fallback light-dismiss for browsers without `closedby="any"` (Safari) + arrow key cycling
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -81,9 +80,7 @@ export function RoomsAndGallery() {
       pressedOutside = false;
     };
 
-    const handleClose = () => {
-      setSelectedIndex(null);
-    };
+    const handleClose = () => setSelectedIndex(null);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!dialog.open) return;
@@ -114,73 +111,95 @@ export function RoomsAndGallery() {
   const activePhoto = selectedIndex !== null ? filteredPhotos[selectedIndex] : null;
 
   return (
-    <section id="spaces" className="border-b border-rule bg-canvas py-12 sm:py-20">
+    <section id="spaces" className="border-b border-hairline bg-stone py-14 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-4 border-b border-rule pb-6 md:flex-row md:items-end md:gap-6 md:pb-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-kopili">
-              Comfortable &amp; Honest Spaces
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-pine sm:text-4xl">
-              Rooms built for deep rest after hill drives
+        {/* Editorial Chapter Header */}
+        <div className="grid gap-6 border-b border-hairline pb-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <span className="font-mono text-xs uppercase tracking-widest text-amber">
+              01 // The Living Quarters
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-normal tracking-tight text-obsidian sm:text-5xl">
+              Honest rooms built for <span className="italic">deep highland rest</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Every photograph on this page is taken directly inside our Dimahading home — bright
-            daylight, polished stone floors, solid wood furnishings, and clean attached western
-            baths.
+          <p className="text-sm leading-relaxed text-ink-muted lg:col-span-5">
+            Every photograph here is taken directly inside our Dimahading residence — sunlit arched
+            windows, veined stone tiles, solid timber furniture, and private attached western baths.
           </p>
         </div>
 
-        {/* Featured 3-Card Room Breakdown */}
-        <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-3">
-          {ROOMS.map((room) => {
+        {/* Alternating Editorial Spreads (01, 02, 03) */}
+        <div className="divide-y divide-hairline">
+          {ROOMS.map((room, index) => {
             const galleryMatch = GALLERY_ITEMS.findIndex((g) => g.src === room.image);
+            const reverseDesktop = index % 2 === 1;
+            const chapterNum = String(index + 1).padStart(2, '0');
+
             return (
               <article
                 key={room.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface shadow-xs transition-shadow duration-200 hover:shadow-md"
+                className="grid items-center gap-6 py-10 sm:gap-10 sm:py-14 lg:grid-cols-12"
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory('all');
-                    openLightbox(galleryMatch >= 0 ? galleryMatch : 0);
-                  }}
-                  aria-label={`View full photo of ${room.name}`}
-                  className="group relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-sand text-left"
+                <div
+                  className={`lg:col-span-6 ${reverseDesktop ? 'lg:order-2' : 'lg:order-1'}`}
                 >
-                  <img
-                    src={room.image}
-                    alt={room.name}
-                    width={room.width}
-                    height={room.height}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-ink/75 px-2.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
-                    <ArrowsOutSimple size={14} weight="bold" aria-hidden="true" />
-                    <span>Inspect</span>
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory('all');
+                      openLightbox(galleryMatch >= 0 ? galleryMatch : 0);
+                    }}
+                    aria-label={`Inspect full photo of ${room.name}`}
+                    className="group relative block w-full cursor-pointer overflow-hidden border border-hairline bg-linen p-2 text-left"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-obsidian">
+                      <img
+                        src={room.image}
+                        alt={room.name}
+                        width={room.width}
+                        height={room.height}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-obsidian/85 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-stone">
+                        <ArrowsOutSimple size={13} weight="bold" aria-hidden="true" />
+                        <span>Inspect</span>
+                      </span>
+                    </div>
+                  </button>
+                </div>
 
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-sunset">
-                    {room.tag}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-semibold text-pine">
-                    {room.name}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{room.summary}</p>
+                <div
+                  className={`flex flex-col justify-between lg:col-span-6 ${
+                    reverseDesktop ? 'lg:order-1 lg:pr-6' : 'lg:order-2 lg:pl-6'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4 border-b border-hairline pb-3">
+                      <span className="font-mono text-xs uppercase tracking-widest text-amber">
+                        {room.tag}
+                      </span>
+                      <span className="font-display text-3xl italic text-obsidian/25 sm:text-4xl">
+                        {chapterNum}
+                      </span>
+                    </div>
 
-                  <ul className="mt-5 space-y-2 border-t border-rule pt-4 text-sm text-ink">
+                    <h3 className="mt-4 font-display text-3xl font-normal text-obsidian sm:text-4xl">
+                      {room.name}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                      {room.summary}
+                    </p>
+                  </div>
+
+                  <ul className="mt-6 grid gap-2.5 border-t border-hairline pt-5 text-sm text-obsidian sm:grid-cols-2">
                     {room.amenities.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <CheckCircle
-                          size={17}
-                          weight="fill"
-                          className="mt-0.5 shrink-0 text-pine"
+                      <li key={item} className="flex items-start gap-2">
+                        <Check
+                          size={16}
+                          weight="bold"
+                          className="mt-0.5 shrink-0 text-amber"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -193,13 +212,13 @@ export function RoomsAndGallery() {
           })}
         </div>
 
-        {/* Full Interactive Photo Gallery */}
-        <div className="mt-12 sm:mt-16">
+        {/* Architectural Contact Sheet Gallery */}
+        <div className="mt-8 border-t border-obsidian pt-10 sm:mt-12 sm:pt-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2.5">
-              <Images size={22} weight="duotone" className="text-pine" aria-hidden="true" />
-              <h3 className="font-display text-2xl font-semibold text-pine">
-                Full Property Gallery
+              <Images size={21} weight="duotone" className="text-amber" aria-hidden="true" />
+              <h3 className="font-display text-2xl font-normal text-obsidian sm:text-3xl">
+                Property Contact Sheet
               </h3>
             </div>
 
@@ -216,10 +235,10 @@ export function RoomsAndGallery() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveCategory(option.id)}
-                    className={`min-h-10 shrink-0 cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    className={`min-h-10 shrink-0 cursor-pointer px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${
                       isActive
-                        ? 'bg-pine text-white shadow-xs'
-                        : 'border border-rule bg-surface text-ink hover:bg-sand'
+                        ? 'bg-obsidian text-stone'
+                        : 'border border-hairline bg-chalk text-obsidian hover:border-obsidian'
                     }`}
                   >
                     {option.label}
@@ -229,15 +248,15 @@ export function RoomsAndGallery() {
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {filteredPhotos.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => openLightbox(idx)}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-rule bg-surface text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-pine/40 hover:shadow-md"
+                className="group flex cursor-pointer flex-col border border-hairline bg-chalk p-2 text-left transition-colors hover:border-obsidian"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
                   <img
                     src={item.src}
                     alt={item.title}
@@ -247,12 +266,12 @@ export function RoomsAndGallery() {
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="p-2.5 sm:p-3.5">
-                  <p className="text-xs font-semibold leading-snug text-pine sm:text-sm">
+                <div className="pt-2.5 pb-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-amber">
+                    {String(idx + 1).padStart(2, '0')} · {item.category}
+                  </span>
+                  <p className="mt-0.5 text-xs font-semibold leading-snug text-obsidian sm:text-sm">
                     {item.title}
-                  </p>
-                  <p className="mt-1 hidden line-clamp-2 text-xs leading-relaxed text-muted sm:block">
-                    {item.caption}
                   </p>
                 </div>
               </button>
@@ -261,37 +280,38 @@ export function RoomsAndGallery() {
         </div>
       </div>
 
-      {/* Native <dialog> Lightbox following Modern Web Guidance */}
+      {/* Native <dialog> Lightbox */}
       <dialog
         ref={dialogRef}
         aria-labelledby="lightbox-title"
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="w-[calc(100vw-1rem)] rounded-2xl text-white sm:w-full"
+        className="w-[calc(100vw-1rem)] text-stone sm:w-full"
       >
         {activePhoto && (
-          <div className="relative flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3 sm:items-center sm:px-6">
+          <div className="relative flex flex-col overflow-hidden border border-hairline-dark bg-obsidian shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-hairline-dark px-4 py-3 sm:items-center sm:px-6">
               <div className="min-w-0">
                 <h1
                   id="lightbox-title"
-                  className="truncate font-display text-lg font-semibold text-white sm:text-xl"
+                  className="truncate font-display text-lg font-normal text-stone sm:text-xl"
                 >
                   {activePhoto.title}
                 </h1>
-                <p className="mt-0.5 line-clamp-2 text-xs text-white/75">{activePhoto.caption}</p>
+                <p className="mt-0.5 line-clamp-2 text-xs text-mist">{activePhoto.caption}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                <span className="font-mono text-xs tabular-nums text-white/75">
-                  {(selectedIndex ?? 0) + 1}/{filteredPhotos.length}
+                <span className="font-mono text-xs tabular-nums text-amber-bright">
+                  {String((selectedIndex ?? 0) + 1).padStart(2, '0')} /{' '}
+                  {String(filteredPhotos.length).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={closeLightbox}
                   autoFocus
                   aria-label="Close photo viewer"
-                  className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
+                  className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-hairline-dark bg-charcoal text-stone transition-colors hover:border-mist"
                 >
-                  <X size={20} weight="bold" aria-hidden="true" />
+                  <X size={19} weight="bold" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -310,14 +330,14 @@ export function RoomsAndGallery() {
                 }
                 touchStartX.current = null;
               }}
-              className="relative flex max-h-[65dvh] items-center justify-center bg-black/55 p-2.5 sm:max-h-[74dvh] sm:p-6"
+              className="relative flex max-h-[65dvh] items-center justify-center bg-black/60 p-2.5 sm:max-h-[74dvh] sm:p-6"
             >
               <img
                 src={activePhoto.src}
                 alt={activePhoto.title}
                 width={activePhoto.width}
                 height={activePhoto.height}
-                className="max-h-[60dvh] w-auto rounded-lg object-contain sm:max-h-[68dvh]"
+                className="max-h-[60dvh] w-auto object-contain sm:max-h-[68dvh]"
               />
 
               {filteredPhotos.length > 1 && (
@@ -326,39 +346,39 @@ export function RoomsAndGallery() {
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-ink/80 text-white transition-colors hover:bg-ink sm:inline-flex"
+                    className="absolute left-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-hairline-dark bg-obsidian/90 text-stone transition-colors hover:border-amber-bright sm:inline-flex"
                   >
-                    <CaretLeft size={22} weight="bold" aria-hidden="true" />
+                    <CaretLeft size={20} weight="bold" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={showNext}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-ink/80 text-white transition-colors hover:bg-ink sm:inline-flex"
+                    className="absolute right-3 top-1/2 hidden min-h-11 min-w-11 -translate-y-1/2 cursor-pointer items-center justify-center border border-hairline-dark bg-obsidian/90 text-stone transition-colors hover:border-amber-bright sm:inline-flex"
                   >
-                    <CaretRight size={22} weight="bold" aria-hidden="true" />
+                    <CaretRight size={20} weight="bold" aria-hidden="true" />
                   </button>
                 </>
               )}
             </div>
 
             {filteredPhotos.length > 1 && (
-              <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 sm:hidden">
+              <div className="flex items-center justify-between gap-3 border-t border-hairline-dark px-4 py-2.5 sm:hidden">
                 <button
                   type="button"
                   onClick={showPrev}
-                  className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/10 text-xs font-semibold text-white"
+                  className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 border border-hairline-dark bg-charcoal font-mono text-xs uppercase text-stone"
                 >
-                  <CaretLeft size={16} weight="bold" aria-hidden="true" />
-                  <span>Previous</span>
+                  <CaretLeft size={15} weight="bold" aria-hidden="true" />
+                  <span>Prev</span>
                 </button>
                 <button
                   type="button"
                   onClick={showNext}
-                  className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/10 text-xs font-semibold text-white"
+                  className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 border border-hairline-dark bg-charcoal font-mono text-xs uppercase text-stone"
                 >
                   <span>Next</span>
-                  <CaretRight size={16} weight="bold" aria-hidden="true" />
+                  <CaretRight size={15} weight="bold" aria-hidden="true" />
                 </button>
               </div>
             )}
