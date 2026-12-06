@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAF7F2;
+  --color-sand: #F1ECE3;
+  --color-surface: #FFFFFF;
+  --color-pine: #143D2B;
+  --color-pine-light: #1E543C;
+  --color-kopili: #0F5C6E;
+  --color-sunset: #B85314;
+  --color-sunset-hover: #99430D;
+  --color-crimson: #9B1D20;
+  --color-ink: #17221B;
+  --color-muted: #4A584F;
+  --color-rule: #DDD5C7;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Accessible focus ring following Modern Web Guidance */
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-sunset);
+    outline-offset: 3px;
+  }
+
+  /* Native form controls minimum readable sizing and iOS zoom prevention */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--color-crimson);
+  }
+}
+
+/* Visually hidden utility for skip-links and screen-reader context */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle traditional Dima Hasao woven border motif inspired by the homestay logo */
+.woven-band {
+  height: 6px;
+  width: 100%;
+  background-color: #17221B;
+  background-image:
+    linear-gradient(135deg, #9B1D20 25%, transparent 25%),
+    linear-gradient(225deg, #D97706 25%, transparent 25%),
+    linear-gradient(45deg, #143D2B 25%, transparent 25%),
+    linear-gradient(315deg, #FAF7F2 25%, #17221B 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+
+/* Native <dialog> modal scroll-lock and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 1080px);
+  max-height: 92dvh;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 28, 21, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+/* Subtle editorial paper texture */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 61, 43, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
