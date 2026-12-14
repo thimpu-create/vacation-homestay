@@ -1,57 +1,73 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { List, Phone, WhatsappLogo, X } from '@phosphor-icons/react';
 import { CONTACTS, HOMESTAY_INFO } from '../data/homestayData';
 
 const NAV_LINKS = [
-  { num: '01', href: '#spaces', label: 'Spaces' },
-  { num: '02', href: '#explore', label: 'Umrangso' },
-  { num: '03', href: '#location', label: 'Coordinates' },
+  { href: '#spaces', label: 'Rooms' },
+  { href: '#explore', label: 'Umrangso' },
+  { href: '#location', label: 'Location' },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const primary = CONTACTS[0];
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline-dark bg-obsidian/95 text-stone backdrop-blur-md">
+    <header className="sticky top-0 z-40 overflow-hidden border-b border-rule bg-oat/90 backdrop-blur-xl">
+      <div
+        aria-hidden="true"
+        className="dimasa-woven-bg pointer-events-none absolute inset-0 opacity-[0.09]"
+      />
       <a
         href="#main-content"
-        className="visually-hidden fixed top-3 left-3 z-50 bg-amber px-4 py-3 text-sm font-semibold text-white"
+        className="visually-hidden fixed top-3 left-3 z-50 rounded-full bg-forest px-4 py-3 text-sm font-medium text-ivory shadow-lg"
       >
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <a
           href="#"
-          className="group flex min-w-0 items-center gap-3 pr-2 transition-opacity hover:opacity-90"
+          className="group flex min-w-0 items-center gap-3 pr-2 transition-opacity hover:opacity-85"
         >
           <img
             src={HOMESTAY_INFO.logoSrc}
             alt="Vacation Homestay emblem"
             width={1600}
             height={1066}
-            className="h-9 w-13 shrink-0 border border-white/20 bg-white object-cover sm:h-10 sm:w-14"
+            className="h-10 w-14 shrink-0 rounded-xl border border-rule bg-white object-cover shadow-xs transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-16"
           />
           <div className="min-w-0">
-            <span className="block truncate font-display text-lg font-semibold leading-none tracking-tight text-stone sm:text-xl">
+            <span className="block truncate font-display text-2xl leading-none tracking-tight text-forest sm:text-[1.7rem]">
               {HOMESTAY_INFO.name}
             </span>
-            <span className="mt-1 block truncate font-mono text-[10px] uppercase tracking-widest text-mist">
-              NH-627 · DIMAHADING
+            <span className="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.18em] text-sage sm:text-[11px]">
+              Dimahading · Umrangso
             </span>
           </div>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="group inline-flex items-baseline gap-2 text-xs font-medium uppercase tracking-widest text-stone/80 transition-colors hover:text-amber-bright"
+              className="relative py-1 text-sm font-medium tracking-wide text-forest/80 transition-colors hover:text-terracotta"
             >
-              <span className="font-mono text-[10px] text-amber-bright">{link.num}</span>
-              <span>{link.label}</span>
+              {link.label}
             </a>
           ))}
         </nav>
@@ -59,16 +75,16 @@ export function Navbar() {
         <div className="hidden items-center gap-2.5 md:flex">
           <a
             href={primary.telHref}
-            className="inline-flex min-h-10 items-center gap-2 border border-hairline-dark bg-charcoal px-3.5 font-mono text-xs font-medium tabular-nums text-stone transition-colors hover:border-mist"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule bg-ivory px-4 text-xs font-medium tabular-nums text-forest transition-colors hover:border-forest/30 hover:bg-linen"
           >
-            <Phone size={15} weight="bold" aria-hidden="true" />
+            <Phone size={15} weight="duotone" className="text-terracotta" aria-hidden="true" />
             <span>{primary.display}</span>
           </a>
           <a
             href={HOMESTAY_INFO.whatsappBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-2 bg-amber px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-amber-hover"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-forest px-5 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-forest-soft"
           >
             <WhatsappLogo size={16} weight="fill" aria-hidden="true" />
             <span>Book Stay</span>
@@ -76,12 +92,13 @@ export function Navbar() {
         </div>
 
         <button
+          ref={toggleBtnRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center border border-hairline-dark bg-charcoal text-stone transition-colors hover:border-mist lg:hidden"
+          className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-rule bg-ivory text-forest transition-colors hover:bg-linen lg:hidden"
         >
           {menuOpen ? (
             <X size={20} weight="bold" aria-hidden="true" />
@@ -94,27 +111,26 @@ export function Navbar() {
       {menuOpen && (
         <div
           id="mobile-nav"
-          className="border-t border-hairline-dark bg-charcoal px-4 py-4 lg:hidden"
+          className="border-t border-rule bg-ivory px-4 py-5 shadow-lg lg:hidden"
         >
-          <nav aria-label="Mobile" className="divide-y divide-hairline-dark">
+          <nav aria-label="Mobile" className="space-y-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-12 items-center justify-between py-2 text-sm font-semibold uppercase tracking-widest text-stone hover:text-amber-bright"
+                className="flex min-h-12 items-center rounded-xl px-4 font-display text-2xl text-forest transition-colors hover:bg-linen"
               >
-                <span>{link.label}</span>
-                <span className="font-mono text-xs text-amber-bright">{link.num}</span>
+                {link.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-hairline-dark pt-4 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-rule pt-4 sm:grid-cols-2">
             <a
               href={primary.telHref}
-              className="inline-flex min-h-12 items-center justify-center gap-2 border border-hairline-dark bg-obsidian px-4 font-mono text-xs font-semibold tabular-nums text-stone"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rule bg-oat px-4 text-sm font-medium tabular-nums text-forest"
             >
-              <Phone size={17} weight="bold" aria-hidden="true" />
+              <Phone size={17} weight="duotone" className="text-terracotta" aria-hidden="true" />
               <span>{primary.display}</span>
             </a>
             <a
@@ -122,7 +138,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex min-h-12 items-center justify-center gap-2 bg-amber px-4 text-xs font-bold uppercase tracking-wider text-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-4 text-sm font-semibold text-ivory"
             >
               <WhatsappLogo size={17} weight="fill" aria-hidden="true" />
               <span>Book via WhatsApp</span>

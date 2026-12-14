@@ -7,7 +7,7 @@ import { Footer } from './components/Footer';
 
 export function App() {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-stone text-obsidian">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-oat text-forest">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
